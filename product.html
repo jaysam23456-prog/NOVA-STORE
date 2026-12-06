@@ -937,102 +937,170 @@
 
     <script src="script.js"></script>
 
-    <script>
-        const params = new URLSearchParams(window.location.search);
-        const productId = Number(params.get("id"));
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
-        const product = products.find(item => item.id === productId);
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get("id");
 
-        const productLayout = document.getElementById("productLayout");
+    const productLayout = document.getElementById("productLayout");
+    const addButton = document.getElementById("addButton");
 
-        if (product) {
+    let quantity = 1;
+    let product = null;
 
-            document.getElementById("productName").textContent = product.name;
+    // LOAD PRODUCT
 
-            document.getElementById("productCategory").textContent =
-                product.category;
+    if (typeof products !== "undefined") {
+        product = products.find(item =>
+            String(item.id) === String(productId)
+        );
+    }
 
-            document.getElementById("productPrice").textContent =
-                "GH₵" + Number(product.price).toLocaleString();
+    // PRODUCT NOT FOUND
 
-            document.getElementById("productDescription").textContent =
-                product.description ||
-                "Discover quality, style and value with NOVA STORE.";
+    if (!product) {
 
-            const image = document.getElementById("productImage");
+        productLayout.innerHTML = `
+            <div class="not-found" style="grid-column: 1 / -1;">
+                <i class="fas fa-box-open"></i>
+                <h1>Product Not Found</h1>
+                <p>We couldn't find this product.</p>
+                <a href="index.html">RETURN TO STORE</a>
+            </div>
+        `;
 
-            image.src = product.image || "images/headphones.jpg";
-            image.alt = product.name;
+        return;
+    }
 
-            const oldPrice = document.getElementById("oldPrice");
-            const discountBadge = document.getElementById("discountBadge");
+    // DISPLAY PRODUCT INFORMATION
 
-            if (product.oldPrice && Number(product.oldPrice) > Number(product.price)) {
+    document.getElementById("productName").textContent =
+        product.name;
 
-                oldPrice.textContent =
-                    "GH₵" + Number(product.oldPrice).toLocaleString();
+    document.getElementById("productCategory").textContent =
+        product.category || "NOVA SELECTION";
 
-                const discount = Math.round(
-                    (1 - Number(product.price) / Number(product.oldPrice)) * 100
-                );
+    document.getElementById("productPrice").textContent =
+        "GH₵" + Number(product.price).toLocaleString();
 
-                discountBadge.textContent = "SAVE " + discount + "%";
-                discountBadge.style.display = "inline-block";
+    document.getElementById("productDescription").textContent =
+        product.description ||
+        "Discover quality, style and value with NOVA STORE.";
 
-            } else {
+    const image = document.getElementById("productImage");
 
-                oldPrice.style.display = "none";
-                discountBadge.style.display = "none";
+    image.src = product.image || "images/headphones.jpg";
+    image.alt = product.name;
 
-            }
+    // DISCOUNT
+
+    const oldPrice = document.getElementById("oldPrice");
+    const discountBadge = document.getElementById("discountBadge");
+
+    if (
+        Number(product.oldPrice) > Number(product.price) &&
+        Number(product.oldPrice) > 0
+    ) {
+
+        oldPrice.textContent =
+            "GH₵" + Number(product.oldPrice).toLocaleString();
+
+        const discount = Math.round(
+            (1 - Number(product.price) / Number(product.oldPrice)) * 100
+        );
+
+        discountBadge.textContent = "SAVE " + discount + "%";
+        discountBadge.style.display = "inline-block";
+
+    } else {
+
+        oldPrice.style.display = "none";
+        discountBadge.style.display = "none";
+
+    }
+
+    // QUANTITY
+
+    const quantityDisplay = document.getElementById("quantity");
+    const stock = Number(product.stock);
+
+    const maximumQuantity =
+        Number.isFinite(stock) && stock > 0 ? stock : 99;
+
+    document.getElementById("plusBtn").addEventListener("click", function () {
+
+        if (quantity < maximumQuantity) {
+            quantity++;
+            quantityDisplay.textContent = quantity;
+        }
+
+    });
+
+    document.getElementById("minusBtn").addEventListener("click", function () {
+
+        if (quantity > 1) {
+            quantity--;
+            quantityDisplay.textContent = quantity;
+        }
+
+    });
+
+    // ADD TO BAG
+
+    addButton.addEventListener("click", function () {
+
+        const cartKey = "nova_store_quick_cart";
+
+        let cart = [];
+
+        try {
+            cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+        } catch (error) {
+            cart = [];
+        }
+
+        const existingItem = cart.find(item =>
+            String(item.id) === String(product.id)
+        );
+
+        const existingQuantity = existingItem
+            ? Number(existingItem.quantity) || 0
+            : 0;
+
+        if (
+            Number.isFinite(stock) &&
+            stock > 0 &&
+            existingQuantity + quantity > stock
+        ) {
+            alert("Sorry, the available stock is not enough.");
+            return;
+        }
+
+        if (existingItem) {
+
+            existingItem.quantity += quantity;
 
         } else {
 
-            productLayout.innerHTML = `
-                <div class="not-found" style="grid-column: 1 / -1;">
-                    <i class="fas fa-box-open"></i>
-                    <h1>Product Not Found</h1>
-                    <p>We couldn't find the product you are looking for.</p>
-                    <a href="index.html">RETURN TO STORE</a>
-                </div>
-            `;
+            cart.push({
+                id: String(product.id),
+                quantity: quantity
+            });
 
         }
 
-        let quantity = 1;
+        localStorage.setItem(cartKey, JSON.stringify(cart));
 
-        const quantityDisplay = document.getElementById("quantity");
+        alert(quantity + " item(s) added to your bag!");
 
-        document.getElementById("plusBtn").addEventListener("click", () => {
+        quantity = 1;
+        quantityDisplay.textContent = quantity;
 
-            quantity++;
+    });
 
-            quantityDisplay.textContent = quantity;
-
-        });
-
-        document.getElementById("minusBtn").addEventListener("click", () => {
-
-            if (quantity > 1) {
-                quantity--;
-            }
-
-            quantityDisplay.textContent = quantity;
-
-        });
-
-        document.getElementById("addButton").addEventListener("click", () => {
-
-            if (!product) return;
-
-            for (let i = 0; i < quantity; i++) {
-                addToCart(product.id);
-            }
-
-            alert(quantity + " item(s) added to your bag!");
-
-        });
-    </script>
+});
+</script>
 
 </body>
 </html>
