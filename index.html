@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="NOVA STORE — Shop Beyond Limits. Discover quality products, modern fashion and electronics.">
+
+    <meta name="theme-color" content="#090909">
+
+    <title>NOVA STORE | Shop Beyond Limits</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement">
+        <span>WELCOME TO NOVA STORE</span>
+        <span class="announcement-divider">/</span>
+        <span>SHOP BEYOND LIMITS.</span>
+    </div>
+
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <a href="#" class="logo" aria-label="NOVA Store Home">
+            NOVA<span>.</span>
+        </a>
+
+        <nav class="navigation" id="navigation">
+            <a href="#" class="active">Home</a>
+            <a href="#products">Shop</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">Our Story</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <button class="icon-btn" id="searchToggle" aria-label="Search products">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <button class="cart-button" id="cartToggle" aria-label="Open shopping bag">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>Bag</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+
+            <button class="menu-btn" id="menuToggle" aria-label="Open navigation menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- SEARCH PANEL -->
+    <div class="search-panel" id="searchPanel">
+
+        <div class="search-inner">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="What are you looking for?"
+                aria-label="Search products"
+            >
+
+            <button id="closeSearch" aria-label="Close search">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-label">
+                    <span class="hero-label-dot"></span>
+                    THE NOVA EXPERIENCE
+                </div>
+
+                <h1>
+                    DISCOVER<br>
+                    YOUR NEXT<br>
+                    <span>FAVOURITE.</span>
+                </h1>
+
+                <p>
+                    Explore a world of carefully selected products.
+                    From everyday essentials to standout pieces,
+                    discover something worth having.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#products" class="primary-btn">
+                        EXPLORE COLLECTION
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="#categories" class="secondary-btn">
+                        VIEW CATEGORIES
+                    </a>
+
+                </div>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <strong>01</strong>
+                        <small>QUALITY PICKS</small>
+                    </div>
+
+                    <div>
+                        <strong>02</strong>
+                        <small>MODERN STYLE</small>
+                    </div>
+
+                    <div>
+                        <strong>03</strong>
+                        <small>NOVA EXPERIENCE</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- HERO VISUAL -->
+            <div class="hero-visual">
+
+                <div class="hero-circle"></div>
+
+                <div class="hero-orbit hero-orbit-one"></div>
+                <div class="hero-orbit hero-orbit-two"></div>
+
+                <div class="hero-product">
+
+                    <div class="hero-product-glow"></div>
+
+                    <i class="fa-solid fa-headphones"></i>
+
+                    <span>NOVA COLLECTION</span>
+
+                </div>
+
+                <div class="floating-label">
+                    <i class="fa-solid fa-sparkles"></i>
+                    DISCOVER SOMETHING NEW
+                </div>
+
+                <div class="hero-side-label">
+                    N / 001
+                </div>
+
+            </div>
+
+            <div class="hero-background-text">
+                NOVA
+            </div>
+
+        </section>
+
+
+        <!-- TRUST / SERVICE STRIP -->
+        <section class="benefits">
+
+            <div class="benefit-item">
+                <i class="fa-solid fa-box-open"></i>
+                <div>
+                    <strong>Carefully Selected</strong>
+                    <small>Products worth discovering</small>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <div>
+                    <strong>Easy Ordering</strong>
+                    <small>A simple shopping experience</small>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <i class="fa-solid fa-headset"></i>
+                <div>
+                    <strong>Order Support</strong>
+                    <small>Get help with your order</small>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORIES -->
+        <section class="section categories" id="categories">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">EXPLORE NOVA</span>
+                    <h2>Shop by Category<span>.</span></h2>
+                </div>
+
+                <p>
+                    Explore collections made for different
+                    interests and everyday needs.
+                </p>
+
+            </div>
+
+
+            <div class="category-grid" id="categoryGrid">
+
+                <button class="category-card active" data-category="All">
+
+                    <div class="category-icon">
+                        <i class="fa-solid fa-border-all"></i>
+                    </div>
+
+                    <span>All Products</span>
+
+                    <i class="fa-solid fa-arrow-right category-arrow"></i>
+
+                </button>
+
+
+                <button class="category-card" data-category="Electronics">
+
+                    <div class="category-icon">
+                        <i class="fa-solid fa-headphones"></i>
+                    </div>
+
+                    <span>Electronics</span>
+
+                    <i class="fa-solid fa-arrow-right category-arrow"></i>
+
+                </button>
+
+
+                <button class="category-card" data-category="Fashion">
+
+                    <div class="category-icon">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+
+                    <span>Fashion</span>
+
+                    <i class="fa-solid fa-arrow-right category-arrow"></i>
+
+                </button>
+
+
+                <button class="category-card" data-category="Accessories">
+
+                    <div class="category-icon">
+                        <i class="fa-solid fa-gem"></i>
+                    </div>
+
+                    <span>Accessories</span>
+
+                    <i class="fa-solid fa-arrow-right category-arrow"></i>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURED PRODUCTS -->
+        <section class="section products" id="products">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">HANDPICKED FOR YOU</span>
+                    <h2>Featured Collection<span>.</span></h2>
+                </div>
+
+                <div class="products-heading-right">
+
+                    <span class="product-total" id="productTotal">
+                        Discover our collection
+                    </span>
+
+                    <a href="#products" class="view-all">
+                        EXPLORE ALL
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="product-grid" id="productGrid">
+
+                <div class="loading">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <span>Loading products...</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROMOTIONAL SECTION -->
+        <section class="section promo" id="about">
+
+            <div class="promo-content">
+
+                <span class="eyebrow">WELCOME TO NOVA STORE</span>
+
+                <h2>
+                    A DIFFERENT WAY<br>
+                    TO <span>DISCOVER.</span>
+                </h2>
+
+                <p>
+                    Shopping should be simple, exciting and convenient.
+                    Discover a growing collection of products
+                    in one place.
+                </p>
+
+                <a href="#products" class="primary-btn">
+                    START EXPLORING
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="promo-visual">
+
+                <div class="promo-circle"></div>
+
+                <div class="promo-icon">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+
+                <span class="promo-watermark">NOVA</span>
+
+                <div class="promo-caption">
+                    <span>THE NOVA STANDARD</span>
+                    <strong>SHOP BEYOND LIMITS.</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL CALL TO ACTION -->
+        <section class="final-cta">
+
+            <span class="eyebrow">YOUR NEXT DISCOVERY STARTS HERE</span>
+
+            <h2>READY TO EXPLORE?</h2>
+
+            <a href="#products" class="primary-btn">
+                SHOP THE COLLECTION
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-main">
+
+
+            <div class="footer-brand">
+
+                <a href="#" class="logo">
+                    NOVA<span>.</span>
+                </a>
+
+                <p>
+                    A place to discover products<br>
+                    that match your world.
+                </p>
+
+                <span class="footer-tagline">
+                    SHOP BEYOND LIMITS.
+                </span>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>EXPLORE</h4>
+
+                <a href="#">Home</a>
+                <a href="#products">Shop</a>
+                <a href="#categories">Categories</a>
+                <a href="#about">Our Story</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>INFORMATION</h4>
+
+                <a href="#about">About NOVA</a>
+                <a href="#products">Our Collection</a>
+                <a href="#">Contact</a>
+                <a href="#">Delivery Information</a>
+                <a href="admin.html" class="admin">Admin</a>
+
+            </div>
+
+
+            <div class="footer-column footer-social">
+
+                <h4>THE NOVA EXPERIENCE</h4>
+
+                <p>
+                    Discover. Explore. Shop.
+                    Welcome to NOVA.
+                </p>
+
+                <div class="social-icons">
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" aria-label="TikTok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>© 2026 NOVA STORE. ALL RIGHTS RESERVED.</span>
+
+            <span>MADE FOR THE CURIOUS. BUILT FOR THE BOLD.</span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- PAGE OVERLAY -->
+    <div class="overlay" id="overlay"></div>
+
+
+    <!-- SHOPPING CART -->
+    <aside class="cart-drawer" id="cartDrawer">
+
+        <div class="drawer-header">
+
+            <h2>Your Shopping Bag</h2>
+
+            <button id="closeCart" aria-label="Close cart">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <div class="cart-items" id="cartItems">
+
+            <div class="empty-cart">
+                Your shopping bag is empty.
+            </div>
+
+        </div>
+
+
+        <div class="cart-footer">
+
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <strong id="cartSubtotal">GH₵0.00</strong>
+            </div>
+
+            <button class="checkout-btn" id="checkoutBtn">
+                PROCEED TO CHECKOUT
+            </button>
+
+            <p>Delivery charges may apply.</p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CHECKOUT MODAL -->
+    <div class="checkout-modal" id="checkoutModal">
+
+        <div class="checkout-box">
+
+            <button class="modal-close" id="closeCheckout" aria-label="Close checkout">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="eyebrow">COMPLETE YOUR ORDER</span>
+
+            <h2>Checkout</h2>
+
+            <p>
+                Enter your details so we can arrange your order.
+            </p>
+
+
+            <form id="checkoutForm">
+
+    <label for="customerName">Full Name</label>
+
+    <input
+        type="text"
+        id="customerName"
+        placeholder="Enter your full name"
+        required
+    >
+
+
+    <label for="customerEmail">Email Address</label>
+
+    <input
+        type="email"
+        id="customerEmail"
+        placeholder="Enter your email address"
+        required
+    >
+
+
+    <label for="customerPhone">Phone Number</label>
+
+    <input
+        type="tel"
+        id="customerPhone"
+        placeholder="Enter your phone number"
+        required
+    >
+
+
+    <label for="customerAddress">Delivery Address</label>
+
+    <textarea
+        id="customerAddress"
+        placeholder="Enter your delivery address"
+        required
+    ></textarea>
+
+
+    <button type="submit" class="checkout-btn">
+        PLACE ORDER
+    </button>
+
+</form>
+
+            <small>
+                Your order will be prepared for confirmation through WhatsApp.
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

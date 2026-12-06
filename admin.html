@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOVA STORE | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --bg: #090909;
+            --card: #151515;
+            --gold: #d6b46a;
+            --border: #303030;
+            --muted: #999;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: white;
+            font-family: Inter, Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .admin-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 35px 22px 70px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 25px;
+            margin-bottom: 35px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .admin-header h1 {
+            font-size: 25px;
+            letter-spacing: 2px;
+        }
+
+        .admin-header h1 span {
+            color: var(--gold);
+        }
+
+        .back-link {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .admin-intro {
+            margin-bottom: 30px;
+        }
+
+        .admin-intro h2 {
+            font-size: 25px;
+        }
+
+        .admin-intro p {
+            color: var(--muted);
+            margin-top: 9px;
+            font-size: 14px;
+        }
+
+        /* DASHBOARD NAVIGATION */
+
+        .dashboard-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-nav a {
+            text-decoration: none;
+            color: white;
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .dashboard-nav a:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .admin-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 25px;
+            scroll-margin-top: 25px;
+        }
+
+        .admin-card h2 {
+            font-size: 19px;
+            margin-bottom: 25px;
+        }
+
+        /* STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: #101010;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .stat-card span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .stat-card h3 {
+            color: var(--gold);
+            font-size: 27px;
+            margin-top: 12px;
+        }
+
+        /* PRODUCT FORM */
+
+        .admin-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #bbb;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            background: #090909;
+            border: 1px solid #353535;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--gold);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .upload-wrapper {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .upload-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 22px;
+            background: linear-gradient(135deg, #e8c982, #c49b4f);
+            color: #090909;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .upload-button:hover {
+            background: #f0d99f;
+            transform: translateY(-2px);
+        }
+
+        .upload-icon {
+            font-size: 20px;
+        }
+
+        .file-name {
+            color: var(--muted);
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        #imagePreview {
+            display: none;
+            width: 145px;
+            height: 145px;
+            object-fit: cover;
+            margin-top: 18px;
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            background: #090909;
+        }
+
+        .add-button {
+            width: 100%;
+            padding: 16px;
+            background: var(--gold);
+            color: #090909;
+            border: none;
+            border-radius: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .add-button:hover {
+            background: #f0d18c;
+            transform: translateY(-2px);
+        }
+
+        .message {
+            margin-top: 18px;
+            color: var(--gold);
+            font-size: 13px;
+        }
+
+        /* PRODUCT LIST */
+
+        #productList {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .product-row:last-child {
+            border-bottom: none;
+        }
+
+        .product-row strong {
+            font-size: 14px;
+        }
+
+        .product-row small {
+            display: block;
+            color: var(--muted);
+            margin-top: 7px;
+            font-size: 12px;
+        }
+
+        .delete-button {
+            background: rgba(190,55,55,.15);
+            color: #ff7777;
+            border: 1px solid rgba(190,55,55,.3);
+            padding: 10px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .delete-button:hover {
+            background: #a52e2e;
+            color: white;
+        }
+
+        .empty-message {
+            color: var(--muted);
+            padding: 20px 0;
+        }
+
+        /* ORDERS */
+
+        .orders-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .orders-header h2 {
+            margin-bottom: 0;
+        }
+
+        .refresh-button {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 10px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .orders-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .order-summary-card {
+            background: #101010;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 16px;
+        }
+
+        .order-summary-card span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .order-summary-card strong {
+            display: block;
+            font-size: 23px;
+            color: var(--gold);
+            margin-top: 9px;
+        }
+
+        .orders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .order-row {
+            background: #101010;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .order-top strong {
+            color: var(--gold);
+            font-size: 14px;
+        }
+
+        .order-status {
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            background: rgba(214,180,106,.12);
+            color: var(--gold);
+        }
+
+        .order-details {
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .order-details strong {
+            color: white;
+        }
+
+        .order-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .order-actions select {
+            background: #090909;
+            color: white;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 10px;
+        }
+
+        .delete-order {
+            background: rgba(190,55,55,.15);
+            color: #ff7777;
+            border: 1px solid rgba(190,55,55,.3);
+            padding: 10px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .empty-orders {
+            text-align: center;
+            padding: 35px 15px;
+            color: var(--muted);
+        }
+
+        .empty-orders i {
+            font-size: 35px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 650px) {
+
+            .admin-container {
+                padding: 25px 15px 50px;
+            }
+
+            .admin-header {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .admin-form {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .admin-card {
+                padding: 20px;
+            }
+
+            .stats-grid,
+            .orders-summary {
+                grid-template-columns: 1fr;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="admin-container">
+
+    <header class="admin-header">
+
+        <h1>NOVA <span>ADMIN</span></h1>
+
+        <a href="index.html" class="back-link">
+            ← Back to Store
+        </a>
+
+    </header>
+
+
+    <section class="admin-intro">
+
+        <h2>Welcome to your dashboard.</h2>
+
+        <p>
+            Manage your products, inventory and customer orders.
+        </p>
+
+    </section>
+
+
+    <!-- DASHBOARD NAVIGATION -->
+
+    <nav class="dashboard-nav">
+
+        <a href="#overview">Overview</a>
+        <a href="#addProduct">Add Products</a>
+        <a href="#productManagement">Products</a>
+        <a href="#ordersSection">Customer Orders</a>
+
+    </nav>
+
+
+    <!-- OVERVIEW -->
+
+    <section class="stats-grid" id="overview">
+
+        <div class="stat-card">
+            <span>Total Products</span>
+            <h3 id="totalProducts">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <span>Total Orders</span>
+            <h3 id="totalOrders">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <span>Pending Orders</span>
+            <h3 id="pendingOrders">0</h3>
+        </div>
+
+    </section>
+
+
+    <!-- ADD PRODUCT -->
+
+    <section class="admin-card" id="addProduct">
+
+        <h2>Add New Product</h2>
+
+        <form id="productForm" class="admin-form">
+
+            <div class="form-group">
+                <label for="productName">Product Name</label>
+                <input type="text" id="productName"
+                    placeholder="Premium Headphones" required>
+            </div>
+
+            <div class="form-group">
+                <label for="productCategory">Category</label>
+                <select id="productCategory" required>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Accessories">Accessories</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="productPrice">Selling Price (GH₵)</label>
+                <input type="number" id="productPrice"
+                    min="0.01" step="0.01" placeholder="850" required>
+            </div>
+
+            <div class="form-group">
+                <label for="productOldPrice">Previous Price (GH₵)</label>
+                <input type="number" id="productOldPrice"
+                    min="0" step="0.01" placeholder="1000">
+            </div>
+
+            <div class="form-group">
+                <label for="productStock">Stock Quantity</label>
+                <input type="number" id="productStock"
+                    min="0" value="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="productBadge">Product Badge</label>
+                <input type="text" id="productBadge"
+                    placeholder="NEW, SALE, POPULAR">
+            </div>
+
+            <div class="form-group full-width">
+
+                <label>Product Image</label>
+
+                <div class="upload-wrapper">
+
+                    <input type="file" id="productImage"
+                        accept="image/*" hidden>
+
+                    <label for="productImage" class="upload-button">
+                        <span class="upload-icon">＋</span>
+                        CHOOSE PRODUCT IMAGE
+                    </label>
+
+                    <span id="fileName" class="file-name">
+                        No image selected
+                    </span>
+
+                </div>
+
+                <img id="imagePreview" alt="Product preview">
+
+            </div>
+
+            <div class="full-width">
+
+                <button type="submit" class="add-button">
+                    ADD PRODUCT TO STORE
+                </button>
+
+            </div>
+
+        </form>
+
+        <p id="adminMessage" class="message"></p>
+
+    </section>
+
+
+    <!-- PRODUCT MANAGEMENT -->
+
+    <section class="admin-card" id="productManagement">
+
+        <h2>Product Management</h2>
+
+        <div id="productList">
+            <p class="empty-message">Loading products...</p>
+        </div>
+
+    </section>
+
+
+    <!-- CUSTOMER ORDERS -->
+
+    <section class="admin-card" id="ordersSection">
+
+        <div class="orders-header">
+
+            <h2>Customer Orders</h2>
+
+            <button class="refresh-button" id="refreshOrders">
+                ↻ Refresh Orders
+            </button>
+
+        </div>
+
+        <div class="orders-summary">
+
+            <div class="order-summary-card">
+                <span>All Orders</span>
+                <strong id="allOrdersCount">0</strong>
+            </div>
+
+            <div class="order-summary-card">
+                <span>Pending</span>
+                <strong id="pendingOrdersCount">0</strong>
+            </div>
+
+            <div class="order-summary-card">
+                <span>Delivered</span>
+                <strong id="deliveredOrdersCount">0</strong>
+            </div>
+
+        </div>
+
+        <div id="ordersList" class="orders-list">
+
+            <div class="empty-orders">
+                <i class="fas fa-box-open"></i>
+                <p>No orders have been received yet.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script src="admin.js"></script>
+
+</body>
+</html>
